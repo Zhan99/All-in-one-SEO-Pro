@@ -11,11 +11,15 @@ if not source.is_file():
     raise SystemExit(f"Android entry point not found: {source}")
 text = source.read_text(encoding="utf-8")
 
-old_init = 'prefs=getSharedPreferences("seo",0);String savedModel=prefs.getString("gm","");if(savedModel.isEmpty()||savedModel.equals("gemini-2.5-flash"))prefs.edit().putString("gm","gemini-3.8-flash").apply();showHome();'
+original_init = 'prefs=getSharedPreferences("seo",0);showHome();'
+migrated_init = 'prefs=getSharedPreferences("seo",0);String savedModel=prefs.getString("gm","");if(savedModel.isEmpty()||savedModel.equals("gemini-2.5-flash"))prefs.edit().putString("gm","gemini-3.8-flash").apply();showHome();'
 new_init = 'prefs=getSharedPreferences("seo",0);String savedModel=prefs.getString("gm","");if(savedModel.isEmpty()||savedModel.equals("gemini-2.5-flash")||savedModel.equals("gemini-3.8-flash"))prefs.edit().putString("gm","gemini-3.5-flash").apply();showHome();'
-if old_init not in text:
-    raise SystemExit("Expected Gemini startup migration was not found")
-text = text.replace(old_init, new_init, 1)
+if original_init in text:
+    text = text.replace(original_init, new_init, 1)
+elif migrated_init in text:
+    text = text.replace(migrated_init, new_init, 1)
+elif new_init not in text:
+    raise SystemExit("Expected Gemini startup code was not found")
 
 text = text.replace('prefs.getString("gm","gemini-3.8-flash")', 'prefs.getString("gm","gemini-3.5-flash")')
 text = text.replace('prefs.getString("gm","gemini-2.5-flash")', 'prefs.getString("gm","gemini-3.5-flash")')
