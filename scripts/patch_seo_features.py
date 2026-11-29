@@ -49,7 +49,7 @@ sub('root.addView(tabs);scroll();',
     'tabScroll.addView(tabs);root.addView(tabScroll,new LinearLayout.LayoutParams(-1,-2));scroll();',
     'attach horizontal tab scroller')
 old_info='"🎬 সেকশন ১: ইউটিউব ভিডিও (২টি টাইটেল ও ২টি ডেসক্রিপশন)\\nনিয়ম: ২টি টাইটেল (হ্যাশট্যাগ ছাড়া, সর্বোচ্চ ১০০ অক্ষর) এবং ২টি ডেসক্রিপশন (হ্যাশট্যাগসহ, সর্বোচ্চ ১০০০ অক্ষর)।":"📱 সেকশন ২: ইউটিউব শর্টস (হ্যাশট্যাগসহ ৫টি টাইটেল)\\nনিয়ম: শর্টসের জন্য হ্যাশট্যাগযুক্ত ৫টি টাইটেল (প্রতিটি সর্বোচ্চ ১০০ অক্ষরের মধ্যে)।"'
-new_info='tab==0?"YouTube Video: Title, Description ও এক ঘরে Copy-ready Tags।":tab==1?"YouTube Shorts: Title, Description ও এক ঘরে Copy-ready Tags।":tab==2?"Facebook Video: Description ও Hashtags একই ঘরে থাকবে।":"Facebook Reels: Title ও Hashtags একই ঘরে থাকবে।"'
+new_info='"YouTube Video: Title, Description ও এক ঘরে Copy-ready Tags।":tab==1?"YouTube Shorts: Title, Description ও এক ঘরে Copy-ready Tags।":tab==2?"Facebook Video: Description ও Hashtags একই ঘরে থাকবে।":"Facebook Reels: Title ও Hashtags একই ঘরে থাকবে।"'
 
 sub(old_info,new_info,'platform-specific guidance')
 sub('"⚡ ইউটিউব "+(tab==0?"ভিডিও":"Shorts")+" SEO তৈরি করুন"',
