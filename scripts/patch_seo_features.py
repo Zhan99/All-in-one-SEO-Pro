@@ -99,8 +99,7 @@ prompt = (
     'For BOTH formats: youtube_tags must contain 10 to 15 relevant YouTube video tags, '
     'each without # and <=30 characters; keywords must contain 5 to 10 concise search phrases; '
     'hashtags must contain 3 to 5 relevant hashtags including #. '
-    'All outputs must match the supplied visuals and topic. Topic: "+key+". '
-    '+ (t==0?"Format: YouTube long-form video.":"Format: YouTube Shorts.");'
+    'All outputs must match the supplied visuals and topic. Topic: "+key+". "+(t==0?"Format: YouTube long-form video.":"Format: YouTube Shorts.");'
 )
 text = text[:start] + prompt + text[end:]
 
