@@ -22,6 +22,19 @@ sub('String[] keywords={"",""},langs={"Bengali (বাংলা)","Bengali (ব�
     'four workflow input states')
 sub('String[] outputs={"",""}', 'String[] outputs={"","","",""}', 'four workflow outputs')
 
+# Preserve the previously requested one-time image selection across all tabs.
+sub('Uri[][] images=new Uri[2][3];','Uri[] images=new Uri[3];','shared image state')
+sub('images[tab][i]!=null','images[i]!=null','shared image preview')
+sub('decode(images[tab][i],500)','decode(images[i],500)','shared image decoding')
+sub('images[tab][n]=null;','images[n]=null;','shared image clear')
+sub('TextView label=txt("১. ইউটিউব "+(tab==0?"ভিডিওর":"শর্টসের")+" ৩টি স্ক্রিনশট দিন",15,fg);','TextView label=txt("১. ভিডিও, Shorts ও Facebook-এর জন্য ৩টি ছবি একবার নির্বাচন করুন",15,fg);','shared image label')
+sub('TextView all=button("একসাথে ৩টি ছবি নিন",false,()->choose(3));','TextView all=button("৩টি ছবি নির্বাচন",false,()->choose(3));','shared image picker')
+sub('Uri[] selected=images[t].clone();','Uri[] selected=images.clone();','shared image generation')
+sub('images[tab]=new Uri[3];','images=new Uri[3];','shared image reset')
+sub('if(slot==3){if(data.getClipData()!=null){for(int i=0;i<Math.min(3,data.getClipData().getItemCount());i++)images[t][i]=data.getClipData().getItemAt(i).getUri();}else images[t][0]=data.getData();}else images[t][slot]=data.getData();showHome();',
+    'if(slot==3){if(data.getClipData()!=null){for(int i=0;i<Math.min(3,data.getClipData().getItemCount());i++)images[i]=data.getClipData().getItemAt(i).getUri();}else images[0]=data.getData();}else images[slot]=data.getData();showHome();',
+    'shared image picker result')
+
 old_tabs='for(int i=0;i<2;i++){final int n=i;LinearLayout c=col();TextView t=txt(i==0?"🎬 YouTube Video":"📱 YouTube Shorts",14,tab==i?teal:fg);'
 new_tabs='for(int i=0;i<4;i++){final int n=i;LinearLayout c=col();String[] tabNames={"🎬 YouTube Video","📱 YouTube Shorts","f Facebook Video","▶ Facebook Reels"};TextView t=txt(tabNames[i],12,tab==i?teal:fg);'
 sub(old_tabs,new_tabs,'four platform tabs')
@@ -35,8 +48,9 @@ sub('LinearLayout tabs=row();for(int i=0;i<4;i++)',
 sub('root.addView(tabs);scroll();',
     'tabScroll.addView(tabs);root.addView(tabScroll,new LinearLayout.LayoutParams(-1,-2));scroll();',
     'attach horizontal tab scroller')
-old_info='TextView info=txt(tab==0?"🎬 YouTube Video: SEO Title, Description ও YouTube Tags। ছবি একবার নির্বাচন করলেই Shorts-এও ব্যবহার হবে।":"📱 YouTube Shorts: SEO Title, Description, YouTube Tags ও Hashtags। Video ও Shorts একই নির্বাচিত ছবি ব্যবহার করবে।",14,fg);'
-new_info='String[] infoText={"YouTube Video: SEO Title, Description এবং এক ঘরে Copy-ready comma-separated Tags (সর্বোচ্চ 500 characters)।","YouTube Shorts: SEO Title, Description এবং এক ঘরে Copy-ready comma-separated Tags (সর্বোচ্চ 500 characters)।","Facebook Video: ভিডিওর Title, SEO Description/Caption এবং প্রাসঙ্গিক Facebook Hashtags।","Facebook Reels: Reels Caption/Description, Hook এবং প্রাসঙ্গিক Facebook Hashtags।"};TextView info=txt(infoText[tab]+"  •  একই ৩টি ছবি চারটি সেকশনেই ব্যবহার হবে।",14,fg);'
+old_info='"🎬 সেকশন ১: ইউটিউব ভিডিও (২টি টাইটেল ও ২টি ডেসক্রিপশন)\\nনিয়ম: ২টি টাইটেল (হ্যাশট্যাগ ছাড়া, সর্বোচ্চ ১০০ অক্ষর) এবং ২টি ডেসক্রিপশন (হ্যাশট্যাগসহ, সর্বোচ্চ ১০০০ অক্ষর)।":"📱 সেকশন ২: ইউটিউব শর্টস (হ্যাশট্যাগসহ ৫টি টাইটেল)\\nনিয়ম: শর্টসের জন্য হ্যাশট্যাগযুক্ত ৫টি টাইটেল (প্রতিটি সর্বোচ্চ ১০০ অক্ষরের মধ্যে)।"'
+new_info='"YouTube Video: Title, Description ও এক ঘরে Copy-ready Tags।":"YouTube Shorts: Title, Description ও এক ঘরে Copy-ready Tags।"'
+
 sub(old_info,new_info,'platform-specific guidance')
 sub('"⚡ ইউটিউব "+(tab==0?"ভিডিও":"Shorts")+" SEO তৈরি করুন"',
     '"⚡ "+(tab==0?"YouTube Video":tab==1?"YouTube Shorts":tab==2?"Facebook Video":"Facebook Reels")+" SEO তৈরি করুন"',
