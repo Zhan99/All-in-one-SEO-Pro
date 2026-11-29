@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/patch_gemini_model.py "$SOURCE_DIR"
-          grep -q 'gemini-3.8-flash' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          grep -q 'gemini-3.5-flash' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
           mkdir -p "$RUNNER_TEMP/source-artifact"
           (cd "$SOURCE_DIR" && zip -qr "$RUNNER_TEMP/source-artifact/YouTube-SEO-Pro-Updated-Source.zip" .)
 
