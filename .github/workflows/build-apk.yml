@@ -6,6 +6,7 @@ on:
     paths:
       - '**.zip'
       - '.github/workflows/build-apk.yml'
+      - 'scripts/patch_gemini_model.py'
 
 permissions:
   contents: read
@@ -35,6 +36,15 @@ jobs:
           test -f "$RUNNER_TEMP/seo-source/settings.gradle" -o -f "$RUNNER_TEMP/seo-source/settings.gradle.kts"
           test -f "$RUNNER_TEMP/seo-source/app/build.gradle" -o -f "$RUNNER_TEMP/seo-source/app/build.gradle.kts"
           echo "SOURCE_DIR=$RUNNER_TEMP/seo-source" >> "$GITHUB_ENV"
+
+      - name: Apply Gemini model compatibility fix
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/patch_gemini_model.py
+          grep -q 'gemini-3.8-flash' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          mkdir -p "$RUNNER_TEMP/source-artifact"
+          (cd "$SOURCE_DIR" && zip -qr "$RUNNER_TEMP/source-artifact/YouTube-SEO-Pro-Updated-Source.zip" .)
 
       - name: Prepare Android SDK
         shell: bash
@@ -77,6 +87,14 @@ jobs:
           sha256sum "$RUNNER_TEMP/apk-artifact/YouTube-SEO-Pro-debug.apk" | tee "$RUNNER_TEMP/apk-artifact/SHA256SUMS.txt"
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/apk-artifact/apk-metadata.txt"
           unzip -t "$RUNNER_TEMP/apk-artifact/YouTube-SEO-Pro-debug.apk"
+
+      - name: Upload updated Android source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-SEO-Pro-Updated-Source
+          path: ${{ runner.temp }}/source-artifact/YouTube-SEO-Pro-Updated-Source.zip
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Upload verified APK artifact
         uses: actions/upload-artifact@v4
