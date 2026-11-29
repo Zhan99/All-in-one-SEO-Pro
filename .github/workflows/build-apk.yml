@@ -55,7 +55,8 @@ jobs:
           grep -q 'Facebook Video' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
           grep -q 'Facebook Reels' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
           grep -q 'YouTube Tags' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
-          grep -q 'Facebook Hashtags' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          grep -q 'Facebook Video Description + Hashtags' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          grep -q 'Facebook Reels Title + Hashtags' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
           mkdir -p "$RUNNER_TEMP/source-artifact"
           (cd "$SOURCE_DIR" && zip -qr "$RUNNER_TEMP/source-artifact/YouTube-SEO-Pro-Updated-Source.zip" .)
 
