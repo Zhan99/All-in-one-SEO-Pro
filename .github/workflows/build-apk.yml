@@ -59,7 +59,10 @@ jobs:
           grep -q 'Facebook Reels Title + Hashtags' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
           grep -q 'updateProgress(int value,String message)' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
           grep -q 'ধাপ ৫/৬' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
-          grep -q 'showHome();generate();' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          grep -q 'live status action button' scripts/patch_seo_features.py
+          grep -q 'if(!running)generate()' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          grep -q 'generateButton.setText(progressMessage)' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          ! grep -q 'showHome();generate();' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
           mkdir -p "$RUNNER_TEMP/source-artifact"
           (cd "$SOURCE_DIR" && zip -qr "$RUNNER_TEMP/source-artifact/YouTube-SEO-Pro-Updated-Source.zip" .)
 
