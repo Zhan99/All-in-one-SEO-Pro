@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Apply the Gemini model migration to the bundled Android source archive."""
+"""Apply the Gemini model migration to an extracted Android source tree."""
+import sys
 from pathlib import Path
 
-source = Path(__file__).resolve().parents[1] / "app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+if len(sys.argv) != 2:
+    raise SystemExit("Usage: patch_gemini_model.py <extracted-source-dir>")
+
+source = Path(sys.argv[1]) / "app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+if not source.is_file():
+    raise SystemExit(f"Android entry point not found: {source}")
 text = source.read_text(encoding="utf-8")
 
 replacements = [
