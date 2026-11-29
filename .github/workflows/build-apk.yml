@@ -7,6 +7,7 @@ on:
       - '**.zip'
       - '.github/workflows/build-apk.yml'
       - 'scripts/patch_gemini_model.py'
+      - 'scripts/patch_seo_features.py'
 
 permissions:
   contents: read
@@ -43,6 +44,16 @@ jobs:
           set -euo pipefail
           python3 scripts/patch_gemini_model.py "$SOURCE_DIR"
           grep -q 'gemini-3.5-flash' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+
+      - name: Add shared image selection and complete SEO output
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/patch_seo_features.py "$SOURCE_DIR"
+          python3 -m py_compile scripts/patch_seo_features.py
+          grep -q 'Uri\[\] images=new Uri\[3\]' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          grep -q 'youtube_tags' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
+          grep -q 'exactly 2 Shorts descriptions' "$SOURCE_DIR/app/src/main/java/com/srcreationfarm/youtubeseopro/MainActivity.java"
           mkdir -p "$RUNNER_TEMP/source-artifact"
           (cd "$SOURCE_DIR" && zip -qr "$RUNNER_TEMP/source-artifact/YouTube-SEO-Pro-Updated-Source.zip" .)
 
