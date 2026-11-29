@@ -22,3 +22,5 @@ jobs:
           name: temporary-source-inspection
           path: inspected-source/
           if-no-files-found: error
+
+# Trigger extraction job after workflow registration.
