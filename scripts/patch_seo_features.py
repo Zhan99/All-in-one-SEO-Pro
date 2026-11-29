@@ -26,8 +26,8 @@ old_tabs='for(int i=0;i<2;i++){final int n=i;LinearLayout c=col();TextView t=txt
 new_tabs='for(int i=0;i<4;i++){final int n=i;LinearLayout c=col();String[] tabNames={"🎬 YouTube Video","📱 YouTube Shorts","f Facebook Video","▶ Facebook Reels"};TextView t=txt(tabNames[i],12,tab==i?teal:fg);'
 sub(old_tabs,new_tabs,'four platform tabs')
 sub('tabs.addView(c,new LinearLayout.LayoutParams(0,-2,1));',
-    'tabs.addView(c,new LinearLayout.LayoutParams(0,-2,1));',
-    'tabs layout remains four equal columns')
+    'tabs.addView(c,new LinearLayout.LayoutParams(dp(150),-2));',
+    'fixed-width scrollable platform tabs')
 # Use horizontal scroll so all four platform tabs remain accessible on narrow phones.
 sub('LinearLayout tabs=row();for(int i=0;i<4;i++)',
     'HorizontalScrollView tabScroll=new HorizontalScrollView(this);tabScroll.setHorizontalScrollBarEnabled(false);LinearLayout tabs=row();for(int i=0;i<4;i++)',
