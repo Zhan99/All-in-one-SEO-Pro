@@ -92,5 +92,24 @@ sub('String label=(o.getInt("tab")==0?"YouTube Video":"YouTube Shorts")+" • "+
 sub('home=false;init();header("SEO Result");scroll();renderResult(o.optString("result"));',
     'tab=o.optInt("tab",0);home=false;init();header("SEO Result");scroll();renderResult(o.optString("result"));',
     'history platform renderer context')
+
+# Stage-based progress UI and automatic generation after an image is selected.
+sub('TextView result; String[] outputs={"","","",""}; boolean home=true; boolean running=false; int generation=0;',
+'TextView result,progressLabel; ProgressBar progressBar; String[] outputs={"","","",""}; boolean home=true; boolean running=false; String progressMessage=""; int progressPercent=0; int generation=0;','progress fields')
+sub('if(!outputs[tab].isEmpty())renderResult(outputs[tab]);TextView foot=',
+'if(running||!progressMessage.isEmpty()){progressLabel=txt(progressMessage,14,progressMessage.startsWith("ব্যর্থ")?0xffc62828:teal);add(body,progressLabel,-2);progressBar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);progressBar.setMax(100);progressBar.setProgress(progressPercent);add(body,progressBar,12);}if(!outputs[tab].isEmpty())renderResult(outputs[tab]);TextView foot=','progress panel')
+sub('else images[slot]=data.getData();showHome();}','else images[slot]=data.getData();showHome();generate();}','auto-start after image')
+sub('generation++;running=false;images=new Uri[3];','generation++;running=false;progressMessage="";progressPercent=0;images=new Uri[3];','reset progress')
+sub(' void generate(){if(running)return;',' void updateProgress(int value,String message){progressPercent=value;progressMessage=message+"  •  "+value+"%";runOnUiThread(()->{if(!running)return;if(progressLabel!=null)progressLabel.setText(progressMessage);if(progressBar!=null)progressBar.setProgress(value);});}\\n void generate(){if(running)return;','progress method')
+sub('running=true;showHome();new Thread(()->{ExecutorService pool=','running=true;showHome();updateProgress(5,"ছবি পাওয়া গেছে • SEO কাজ শুরু হচ্ছে");new Thread(()->{ExecutorService pool=','progress start')
+sub('try{ArrayList<String> pics=new ArrayList<>();ArrayList<Bitmap> bm=new ArrayList<>();for(Uri u:selected)if(u!=null)bm.add(decode(u,1100));','try{updateProgress(12,"ধাপ ১/৬: নির্বাচিত ছবি পড়া ও বিশ্লেষণের প্রস্তুতি");ArrayList<String> pics=new ArrayList<>();ArrayList<Bitmap> bm=new ArrayList<>();for(Uri u:selected)if(u!=null)bm.add(decode(u,1100));updateProgress(28,"ধাপ ২/৬: ছবির বিষয়বস্তু ও কীওয়ার্ড প্রস্তুত");','image stage')
+sub('else for(Bitmap x:bm)pics.add(encode(x));String prompt=','else for(Bitmap x:bm)pics.add(encode(x));updateProgress(38,"ধাপ ৩/৬: SEO নির্দেশনা তৈরি ও AI-তে পাঠানো হচ্ছে");String prompt=','prompt stage')
+sub('if(mode.startsWith("⚡")){CompletionService<String> cs=','if(mode.startsWith("⚡")){updateProgress(48,"ধাপ ৪/৬: AI Provider-এ SEO তৈরি হচ্ছে");CompletionService<String> cs=','parallel stage')
+sub('answer=f.get();break;','answer=f.get();updateProgress(84,"ধাপ ৫/৬: AI তৈরি করা Title, Description ও Tags যাচাই");break;','parallel validation')
+sub('}else{for(String[] p:providers){try{answer=validate(request(p,prompt,pics),t);break;}', '}else{updateProgress(48,"ধাপ ৪/৬: AI Provider-এ SEO তৈরি হচ্ছে");for(String[] p:providers){try{answer=validate(request(p,prompt,pics),t);updateProgress(84,"ধাপ ৫/৬: AI তৈরি করা SEO কনটেন্ট যাচাই");break;}','sequential validation')
+sub('final String out=answer,err=error;runOnUiThread(()->{if(id!=generation)return;running=false;','final String out=answer,err=error;updateProgress(out!=null?94:90,out!=null?"ধাপ ৬/৬: SEO ফলাফল যাচাই সম্পন্ন":"SEO তৈরি করা যায়নি • ত্রুটি পরীক্ষা চলছে");runOnUiThread(()->{if(id!=generation)return;running=false;','final stage')
+sub('if(out!=null){outputs[t]=out;','if(out!=null){progressPercent=100;progressMessage="সম্পন্ন • SEO ফলাফল প্রস্তুত • 100%";outputs[t]=out;','complete')
+sub('}else{if(home){saveInput();showHome();}toast(err);}','}else{progressMessage="ব্যর্থ • "+err;progressPercent=Math.max(0,progressPercent);if(home){saveInput();showHome();}toast(err);}','error display')
+
 source.write_text(s,encoding="utf-8")
 print("Patched four platform sections, single-field platform tags, and removed separate keyword/hashtag result sections.")
